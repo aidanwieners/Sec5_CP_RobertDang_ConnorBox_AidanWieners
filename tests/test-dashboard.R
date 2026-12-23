@@ -16,6 +16,8 @@ testServer(server, {
             all(filtered()$attempts >= 300))
   session$setInputs(search = "not-a-player")
   stopifnot(nrow(records()) == 0)
+  session$setInputs(pos = positions, min_fta = 150, search = "CURRY")
+  stopifnot(nrow(records()) == 1, records()$player == "Stephen Curry")
   session$setInputs(pos = character(0))
   stopifnot(nrow(filtered()) == 0)
 })
