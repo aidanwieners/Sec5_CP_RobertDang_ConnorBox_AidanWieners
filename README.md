@@ -1,38 +1,75 @@
-# What Makes a Good Free Throw Shooter?
+# NBA Free Throw Explorer
 
-This repo will display our data visualisations and findings while exploring if there are certain attributes of an NBA player that have a high correlation with their free throw percentage rate in the 2025/2026 regular season.
+An interactive R Shiny dashboard exploring how free throw accuracy varies with player height, wingspan, attempts, and position. Built as a portfolio extension of a STAT 184 team analysis.
 
-## Overview
-We are exploring if a player's height, wingspan, free throw attempts, and position have any real relationship with their FT%. 
-To keep things cleaner, we only looked at players who took at least 150 free throws this season. 
+**[Launch the live dashboard](https://aidanwieners.shinyapps.io/nba-free-throw-explorer/)**
 
-### Interesting Insight
+![Height and free throw accuracy by position](assets/free-throw-preview.png)
 
-One interesting insight we found is that compared to all the other positions, power forwards shoot free throws significantly less, being the only position to have less than 20 players attempt 150 free throws. One reason we think this may be is that compared to centers, their accuracy is much higher so theres a lot more risk in defending a power forward aggressivly because they're more likely to make their free throws.
-That leads us to question why even though they take much more attempts, centers still struggle significantly more than power forwards at the free throw line.
-What we believe the answer to that question is that there is, in fact, a correlation between a player's height and their free throw accuracy; but this downtrend may start at a taller height we believe to be about 80 inches (6 ft. 8 in.).
+## What the dashboard does
 
-<img width="1874" height="1150" alt="b12f3488-5f0d-4a12-b898-15f877604c40" src="https://github.com/user-attachments/assets/bb428208-4558-4c62-a72d-d16908861477" />
+- Filters 126 players by position and minimum free throw attempts.
+- Compares accuracy across positions and explores height, wingspan, and attempts with a descriptive linear fit and Pearson correlation.
+- Lets visitors inspect individual players, search and sort records, and download the filtered data.
+- Displays the sample size and explains the calculation methods.
 
+## Findings
 
-## Data Sources and Acknowledgements
-Our data was collected from databallr.com, and was manually collected and compiled into an excel spreadsheet by our team to be saved as a csv file.
+In this 2025-26 regular-season snapshot, the mean individual free throw percentage is 79.5%. Height and accuracy have a Pearson correlation of approximately -0.38. Position averages range from about 73.5% for centers to 82.2% for point guards.
 
-“NBA Stats & Analytics.” Databallr, databallr.com/stats. Accessed 6 May 2026. 
+These are descriptive associations in a selected sample of players with at least 150 attempts. The position means give each player equal weight. The source percentages are rounded, and the analysis does not establish causation.
 
-## Current Plan
-Our current plan with this project is to figure out if certain player attributes, especially height and position, are related to how well NBA players shoot free throws. 
-We’re using our findings to see if taller players tend to have lower free throw percentages, if guards shoot better than centers, and how much free throw attempts actually matter.
+## Run locally
 
-## Repo Structure
-- **README.md** — Overview of our repo, you are here.
-- **Stat 184 QMD.qmd** — This is our main QMD file with our visualizations, analysis, and writing.
-- **`NBAPlayerStats.csv`** — This is our raw NBA data we used for everything.
-- **`ProjectPlan.txt`** — Our original, more detailed project plan.
+Install R and the following packages.
 
+~~~r
+install.packages(c("shiny", "bslib", "ggplot2"))
+~~~
 
-## Authors
+From the repository root, run the app in R.
 
-Aidan Wieners- aaw5817@psu.edu
-Robert Dang- rkd5479@psu.edu
-Connor Box- cdb5993@psu.edu
+~~~r
+shiny::runApp("dashboard")
+~~~
+
+Run the checks and regenerate the preview from the repository root.
+
+~~~sh
+Rscript tests/test-dashboard.R
+Rscript scripts/render-preview.R
+~~~
+
+## Project files
+
+| Path | Purpose |
+| --- | --- |
+| `dashboard/app.R` | Shiny interface, filters, charts, and download |
+| `dashboard/NBAPlayerStats.csv` | Data bundled with the deployed app |
+| `NBAPlayerStats.csv` | Original team dataset |
+| `tests/test-dashboard.R` | Data and server behavior checks |
+| `scripts/render-preview.R` | Recreates the README figure |
+| `Stat 184 QMD.qmd` | Original team analysis and report |
+
+Keep the dashboard CSV in sync with the root CSV when updating the data.
+
+## Deployment
+
+The live app is hosted on shinyapps.io. To publish changes from R, configure your own shinyapps.io account with the `rsconnect` package and run the following from the repository root.
+
+~~~r
+rsconnect::deployApp(
+  appDir = "dashboard",
+  account = "aidanwieners",
+  appName = "nba-free-throw-explorer"
+)
+~~~
+
+Keep deployment tokens and secrets out of the repository. See the [Posit deployment guide](https://docs.posit.co/shinyapps.io/guide/getting_started/) for account setup.
+
+## Data and credits
+
+The original analysis was a STAT 184 team project by Aidan Wieners, Robert Dang, and Connor Box. The team manually compiled the public NBA statistics from [Databallr](https://databallr.com/stats). The original report describes the collection process and limitations.
+
+[Original team repository](https://github.com/Stat184-Spring2026/Sec5_CP_RobertDang_ConnorBox_AidanWieners) · [Original report](Stat%20184%20QMD.qmd)
+
